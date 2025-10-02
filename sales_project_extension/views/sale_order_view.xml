@@ -1,0 +1,19 @@
+<odoo>
+    <data>
+        <record id="view_order_form_inherit_sales_project" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.project</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="project_id"/>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/tree/field[@name='name']" position="after">
+                    <field name="parent_task_id"
+                           domain="[('project_id', '=', parent.project_id)]"
+                           optional="show"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
