@@ -10,7 +10,7 @@ class SaleOrder(models.Model):
 
     project_id = fields.Many2one(
         'project.project',
-        string='Project',
+        string='Project Template',
         help="The project to which tasks from this order will be assigned."
     )
 
